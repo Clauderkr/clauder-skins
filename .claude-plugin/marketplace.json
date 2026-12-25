@@ -1,0 +1,13 @@
+{
+  "name": "clauder-skins",
+  "owner": {
+    "name": "clauder.kr"
+  },
+  "plugins": [
+    {
+      "name": "skins",
+      "source": "./"
+    }
+  ],
+  "description": "Clauder Skins: animated winter skins for the Claude desktop app, by @clauder.kr"
+}

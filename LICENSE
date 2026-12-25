@@ -1,0 +1,45 @@
+Clauder Skins 사용 조건 / Terms of Use
+Copyright (c) 2026 clauder.kr (Instagram: @clauder.kr). All rights reserved.
+
+이 저장소는 누구나 볼 수 있지만 오픈소스가 아닙니다.
+This repository is public to read. It is not open source.
+
+[한국어]
+
+1. 할 수 있는 일
+   - 개인이나 회사 구성원이 자기 기기에 설치해서 무료로 쓸 수 있습니다.
+   - 자기 기기에서 혼자 쓰려고 고칠 수 있습니다.
+   - 스킨을 켠 화면을 찍어 올릴 수 있습니다. 출처로 @clauder.kr을 적어 주세요.
+   - 이 저장소의 주소를 공유할 수 있습니다.
+
+2. 미리 서면 허락을 받아야 하는 일
+   - 원본이나 고친 것을 다시 올리거나 나눠 주는 일(다른 저장소, 압축 파일, 플러그인 목록 포함)
+   - 원본이나 고친 것을 팔거나 유료 상품에 넣는 일
+   - 배경 그림이나 클로더 캐릭터를 꺼내 다른 작품, 상품, 광고에 쓰는 일
+   - 출처 표시를 지우거나 자기가 만든 것처럼 알리는 일
+   사람이 직접 하든 AI 도구를 시켜서 하든 같은 조건이 적용됩니다.
+
+3. 예외
+   - GitHub 이용약관이 GitHub 안에서 허용하는 보기와 포크는 막지 않습니다.
+   - hooks/make-colors.js와 hooks/make-colors.d.ts는 Claude Code의 모드 제작 도구에
+     들어 있는 파일입니다. 이 조건은 두 파일에 적용되지 않으며, 권리는 원저작자에게 있습니다.
+   - 법이 허용하는 이용은 이 조건으로 제한하지 않습니다.
+
+4. 보증 없음
+   있는 그대로 제공합니다. 법이 허용하는 범위에서, 사용 중 생긴 문제를 책임지지 않습니다.
+
+[English]
+
+1. You may install and use this for free on your own devices, modify it for your own private use,
+   share screenshots with credit to @clauder.kr, and share the link to this repository.
+2. Without prior written permission you may not redistribute it or a modified version, sell it or
+   include it in a paid product, extract the artwork or the Clauder character for other work, or
+   remove the credit or present it as your own. This applies equally when an AI tool does the work.
+3. Viewing and forking within GitHub, as GitHub's Terms of Service allow, is not restricted.
+   hooks/make-colors.js and hooks/make-colors.d.ts come from Claude Code's mod authoring kit;
+   these terms do not cover them and their rights stay with their owner. Uses permitted by law are
+   not limited by these terms.
+4. Provided as is, without warranty. To the extent the law allows, the author is not liable for
+   any problem arising from its use.
+
+허락 문의 / Permission: Instagram @clauder.kr
