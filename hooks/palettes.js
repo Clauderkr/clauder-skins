@@ -17,7 +17,7 @@ export const PALETTES = {
     label: 'Yellow bubbles',
     roles: { accent: '#715800', danger: '#c0392b', success: '#2f7d4f', warning: '#96660f', pro: '#5a4a98' },
     light: { roles: { accent: '#5a4600', danger: '#96261b', success: '#1f5c38', warning: '#6e4a08', pro: '#45377d' }, gray: { anchors: { 'surface-0': '#becdde', 'surface-1': '#eef3f7', 'surface-2': '#ffffff', 'text-primary': '#191919', 'text-secondary': '#2f3740', 'text-muted': '#3f4954' } } },
-    dark: { roles: { accent: '#f2dc4a' }, gray: { anchors: { 'surface-0': '#1c1d20', 'surface-1': '#202125', 'surface-2': '#28292e', 'surface-3': '#383a40', 'text-primary': '#f4f5f6', 'text-secondary': '#cfd2d6', 'text-muted': '#a5a9af' } } },
+    dark: { roles: { accent: '#f2dc4a' }, gray: { anchors: { 'surface-0': '#17181a', 'surface-1': '#1a1b1e', 'surface-2': '#28292e', 'surface-3': '#383a40', 'text-primary': '#f4f5f6', 'text-secondary': '#cfd2d6', 'text-muted': '#a5a9af' } } },
   },
   telegram: {
     label: 'Blue bubbles',

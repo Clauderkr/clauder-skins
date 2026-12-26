@@ -99,6 +99,9 @@ const night = (mine: `#${string}`) => {
   return { light: colors, dark: colors }
 }
 // The four message colors by mode, which makeColors doesn't take.
+// The app draws the buttons beside a message (copy, edit, rewind, fork) on the page in the message's own text color. So that color has to
+// stand out from both. On yellow over a dark page no color does so strongly: this one is 4.2:1 on the bubble and 3.2:1 on the page.
+// A touch darker and the app draws the buttons 15% fainter, down to 2.5:1.
 const MESSAGE_COLORS: Partial<Record<SkinId, { light: ThemeColorInputs; dark: ThemeColorInputs }>> = {
   hanok: night('#2f6bd8'),
   hangang: night('#2f6bd8'),
@@ -107,10 +110,10 @@ const MESSAGE_COLORS: Partial<Record<SkinId, { light: ThemeColorInputs; dark: Th
   'christmas-lake': night('#1d7668'),
   talk: {
     light: { 'bg-user-message': '#fae64d', 'text-user-message': '#191919', 'bg-assistant-message': '#ffffff', 'text-assistant-message': '#191919' },
-    dark: { 'bg-user-message': '#fae64d', 'text-user-message': '#191919', 'bg-assistant-message': '#2f3035', 'text-assistant-message': '#f4f5f6' },
+    dark: { 'bg-user-message': '#fae64d', 'text-user-message': '#806900', 'bg-assistant-message': '#2f3035', 'text-assistant-message': '#f4f5f6' },
   },
   telegram: {
-    light: { 'bg-user-message': '#5d8fc2', 'text-user-message': '#ffffff', 'bg-assistant-message': '#f4f4f4', 'text-assistant-message': '#0f1114' },
+    light: { 'bg-user-message': '#9ccbf5', 'text-user-message': '#0f2438', 'bg-assistant-message': '#f4f4f4', 'text-assistant-message': '#0f1114' },
     dark: { 'bg-user-message': '#2960c5', 'text-user-message': '#ffffff', 'bg-assistant-message': '#323232', 'text-assistant-message': '#f5f6f7' },
   },
 }
