@@ -1,6 +1,6 @@
 {
   "name": "skins",
-  "version": "0.9.12",
+  "version": "0.9.16",
   "description": "Animated skins for the desktop app, picked with /skin: hanok alley and two Han River nights with a Clauder who turns into a snowman (click to shake the snow off), two Finnish Christmas nights, and two chat-bubble looks in light and dark",
   "types": "./types/index.d.ts",
   "author": {

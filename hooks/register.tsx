@@ -132,8 +132,10 @@ function lookOf(id: SkinId): ThemeSetArgs {
   return {
     colors: message ? { ...theme, inputs: { light: { ...theme.inputs.light, ...message.light }, dark: { ...theme.inputs.dark, ...message.dark } } } : theme,
     // A flat skin has no backdrop: its page color does the work. Over one, the app's own see-through layers leave faint stripes.
-    // The app's own shade fades out over 180 points beside the words. It is off here: the bubbles carry the words.
-    ...(SCENES[id] ? { backdrop: { scene: id, glass: { blur: 0, tint: '#080d20', opacity: 0 } } } : {}),
+    // The app draws much on the bare page that no style reaches: the buttons and time beside a message, the task list. This shade
+    // carries those, with no blur, so the dots stay sharp. At 35% they keep 3.5:1 over the brightest lights of every picture.
+    // It lies behind the chat alone and fades out over 180 points beside it, a width the app sets: a fainter shade is the only way to make that edge show less.
+    ...(SCENES[id] ? { backdrop: { scene: id, glass: { blur: 0, tint: '#080d20', opacity: 0.35 } } } : {}),
     ...(palette.only ? { overrideColorScheme: palette.only } : {}),
     ...(STYLES[id] ? { style: STYLES[id] } : {}),
   }

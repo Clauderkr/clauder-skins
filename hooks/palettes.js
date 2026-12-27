@@ -4,13 +4,13 @@ export const PALETTES = {
     label: 'Christmas night',
     only: 'dark',
     roles: { accent: '#e0444f', danger: '#ff6b5e', success: '#4fbf7a', warning: '#f2b84b', pro: '#b08be0' },
-    dark: { gray: { anchors: { 'surface-0': '#0c1426', 'surface-1': '#121c33', 'surface-2': '#18233d', 'surface-3': '#1d2946', 'text-primary': '#f5f1ea', 'text-secondary': '#d6cfc3', 'text-muted': '#aea79c' } } },
+    dark: { gray: { anchors: { 'surface-0': '#0c1426', 'surface-1': '#121c33', 'surface-2': '#18233d', 'surface-3': '#1d2946', 'text-primary': '#f5f1ea', 'text-secondary': '#eceaf4', 'text-muted': '#cfcfe0' } } },
   },
   hanok: {
     label: 'Hanok alley',
     only: 'dark',
     roles: { accent: '#e39a4a', danger: '#ff6b5e', success: '#5fbf80', warning: '#f2c14b', pro: '#b08be0' },
-    dark: { gray: { anchors: { 'surface-0': '#0f1424', 'surface-1': '#161b2e', 'surface-2': '#1c2238', 'surface-3': '#222840', 'text-primary': '#f6f0e6', 'text-secondary': '#d9cfbf', 'text-muted': '#b0a696' } } },
+    dark: { gray: { anchors: { 'surface-0': '#0f1424', 'surface-1': '#161b2e', 'surface-2': '#1c2238', 'surface-3': '#222840', 'text-primary': '#f6f0e6', 'text-secondary': '#eceaf4', 'text-muted': '#cfcfe0' } } },
   },
   // The message box takes the lightest surface, so it stands clear of the page. The app's menus share that color.
   talk: {

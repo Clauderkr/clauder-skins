@@ -44,13 +44,12 @@ export default function Snowfall(props: Props, surface: ClientSurface<number>) {
         const cy = land + left * (props.height - land - 4)
         const color = COLORS[size < 2 ? 0 : size < 2.5 ? 1 : 2]
 
-        // Two crossed bars read as a round dot at this size.
+        // One square a flake, like the pixels of the pictures.
+        const side = d * 0.9
+
         return [
-          [d, d * 0.6],
-          [d * 0.6, d],
-        ].map(([wide = 0, tall = 0]) => (
-          <Box position="absolute" left={(cx - wide / 2) / props.cell} bottom={(cy - tall / 2) / props.row} width={wide / props.cell} height={tall / props.row} backgroundColor={color} />
-        ))
+          <Box position="absolute" left={(cx - side / 2) / props.cell} bottom={(cy - side / 2) / props.row} width={side / props.cell} height={side / props.row} backgroundColor={color} />,
+        ]
       })}
     </Box>
   )
