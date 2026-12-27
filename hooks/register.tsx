@@ -21,8 +21,13 @@ const SKINS = {
   hangang2: { name: '🌉 한강2 다리와 산책로 (도트)', aliases: ['한강2', 'hangang2'], palette: 'hanok' },
   'christmas-hf': { name: '🎄 크리스마스1 산타 마을 (도트)', aliases: ['크리스마스1', '크리스마스', 'christmas', 'christmas1'], palette: 'christmas' },
   'christmas-lake': { name: '⛄ 크리스마스2 오로라 호수 (도트)', aliases: ['크리스마스2', '오로라', 'christmas2'], palette: 'christmas' },
-  talk: { name: '💬 노란 말풍선 (라이트·다크)', aliases: ['노란말풍선', '노란 말풍선', '카톡', '카카오톡', 'kakao', 'talk'], palette: 'talk' },
-  telegram: { name: '🔵 파란 말풍선 (라이트·다크)', aliases: ['파란말풍선', '파란 말풍선', '텔레그램', '텔레', 'telegram'], palette: 'telegram' },
+  'talk-light': { name: '💬 노란 말풍선 라이트', aliases: ['노란말풍선라이트', '노란말풍선 라이트', '노란 말풍선 라이트', '카톡라이트', '카톡 라이트', 'talk-light'], palette: 'talk' },
+  'talk-dark': { name: '💬 노란 말풍선 다크', aliases: ['노란말풍선다크', '노란말풍선 다크', '노란 말풍선 다크', '카톡다크', '카톡 다크', 'talk-dark'], palette: 'talk' },
+  'telegram-light': { name: '🔵 파란 말풍선 라이트', aliases: ['파란말풍선라이트', '파란말풍선 라이트', '파란 말풍선 라이트', '텔레그램라이트', '텔레그램 라이트', 'telegram-light'], palette: 'telegram' },
+  'telegram-dark': { name: '🔵 파란 말풍선 다크', aliases: ['파란말풍선다크', '파란말풍선 다크', '파란 말풍선 다크', '텔레그램다크', '텔레그램 다크', 'telegram-dark'], palette: 'telegram' },
+  // Up to 0.9.17 each of these was one skin that follows the app's own mode. Whoever saved one, or types its name, still gets that.
+  talk: { name: '💬 노란 말풍선 (앱 모드에 맞춤)', aliases: ['노란말풍선', '노란 말풍선', '카톡', '카카오톡', 'kakao', 'talk'], palette: 'talk' },
+  telegram: { name: '🔵 파란 말풍선 (앱 모드에 맞춤)', aliases: ['파란말풍선', '파란 말풍선', '텔레그램', '텔레', 'telegram'], palette: 'telegram' },
 } as const satisfies Record<string, { name: string; aliases: readonly string[]; palette: keyof typeof PALETTES }>
 
 // Each click on the hanok or Han River backdrop shakes the snow off Clauder: the scene is drawn again with the shake rules,
@@ -52,6 +57,11 @@ const boxColumns = (chat: number, side: number, conversation?: number) => {
 
 type SkinId = keyof typeof SKINS
 const IDS = Object.keys(SKINS) as SkinId[]
+// The skins to pick from; the two that follow the app's mode are left out.
+const SHOWN = IDS.filter(id => id !== 'talk' && id !== 'telegram')
+// The skins that hold one mode, whatever the app's own is.
+const MODES: Partial<Record<SkinId, 'light' | 'dark'>> = { 'talk-light': 'light', 'talk-dark': 'dark', 'telegram-light': 'light', 'telegram-dark': 'dark' }
+const isOn = (id: SkinId, current: string) => id === current || (MODES[id] !== undefined && SKINS[id].palette === current)
 const DEFAULT: SkinId = 'hanok'
 
 // Every skin puts each message in a bubble.
@@ -102,25 +112,36 @@ const night = (mine: `#${string}`) => {
 // The app draws the buttons beside a message (copy, edit, rewind, fork) on the page in the message's own text color. So that color has to
 // stand out from both. On yellow over a dark page no color does so strongly: this one is 4.2:1 on the bubble and 3.2:1 on the page.
 // A touch darker and the app draws the buttons 15% fainter, down to 2.5:1.
+const TALK: { light: ThemeColorInputs; dark: ThemeColorInputs } = {
+  light: { 'bg-user-message': '#fae64d', 'text-user-message': '#191919', 'bg-assistant-message': '#ffffff', 'text-assistant-message': '#191919' },
+  dark: { 'bg-user-message': '#fae64d', 'text-user-message': '#806900', 'bg-assistant-message': '#2f3035', 'text-assistant-message': '#f4f5f6' },
+}
+const TELEGRAM: { light: ThemeColorInputs; dark: ThemeColorInputs } = {
+  light: { 'bg-user-message': '#9ccbf5', 'text-user-message': '#0f2438', 'bg-assistant-message': '#f4f4f4', 'text-assistant-message': '#0f1114' },
+  dark: { 'bg-user-message': '#2960c5', 'text-user-message': '#ffffff', 'bg-assistant-message': '#323232', 'text-assistant-message': '#f5f6f7' },
+}
 const MESSAGE_COLORS: Partial<Record<SkinId, { light: ThemeColorInputs; dark: ThemeColorInputs }>> = {
   hanok: night('#2f6bd8'),
   hangang: night('#2f6bd8'),
   hangang2: night('#2f6bd8'),
   'christmas-hf': night('#b3303c'),
   'christmas-lake': night('#1d7668'),
-  talk: {
-    light: { 'bg-user-message': '#fae64d', 'text-user-message': '#191919', 'bg-assistant-message': '#ffffff', 'text-assistant-message': '#191919' },
-    dark: { 'bg-user-message': '#fae64d', 'text-user-message': '#806900', 'bg-assistant-message': '#2f3035', 'text-assistant-message': '#f4f5f6' },
-  },
-  telegram: {
-    light: { 'bg-user-message': '#9ccbf5', 'text-user-message': '#0f2438', 'bg-assistant-message': '#f4f4f4', 'text-assistant-message': '#0f1114' },
-    dark: { 'bg-user-message': '#2960c5', 'text-user-message': '#ffffff', 'bg-assistant-message': '#323232', 'text-assistant-message': '#f5f6f7' },
-  },
+  talk: TALK,
+  'talk-light': TALK,
+  'talk-dark': TALK,
+  telegram: TELEGRAM,
+  'telegram-light': TELEGRAM,
+  'telegram-dark': TELEGRAM,
 }
 const SNOWY_STYLE: ThemeStyle = { ...TAILED, ToolUse: { backgroundColor: NOTE.ground, color: NOTE.ink, borderColor: NOTE.line, borderWidth: 1, radius: 12, paddingX: 12, paddingY: 5 } }
+const TALK_STYLE: ThemeStyle = { ...HORNED, ToolUse: { backgroundColor: 'surface-1', color: 'text-secondary', radius: 10, paddingX: 10, paddingY: 4 } }
 const STYLES: Partial<Record<SkinId, ThemeStyle>> = {
-  talk: { ...HORNED, ToolUse: { backgroundColor: 'surface-1', color: 'text-secondary', radius: 10, paddingX: 10, paddingY: 4 } },
+  talk: TALK_STYLE,
+  'talk-light': TALK_STYLE,
+  'talk-dark': TALK_STYLE,
   telegram: TAILED,
+  'telegram-light': TAILED,
+  'telegram-dark': TAILED,
   ...Object.fromEntries(SNOWY.map(id => [id, SNOWY_STYLE])),
 }
 
@@ -128,6 +149,7 @@ function lookOf(id: SkinId): ThemeSetArgs {
   const palette = PALETTES[SKINS[id].palette]
   const { theme } = makeColors(palette)
   const message = MESSAGE_COLORS[id]
+  const mode = MODES[id] ?? palette.only
 
   return {
     colors: message ? { ...theme, inputs: { light: { ...theme.inputs.light, ...message.light }, dark: { ...theme.inputs.dark, ...message.dark } } } : theme,
@@ -136,7 +158,7 @@ function lookOf(id: SkinId): ThemeSetArgs {
     // carries those, with no blur, so the dots stay sharp. At 35% they keep 3.5:1 over the brightest lights of every picture.
     // It lies behind the chat alone and fades out over 180 points beside it, a width the app sets: a fainter shade is the only way to make that edge show less.
     ...(SCENES[id] ? { backdrop: { scene: id, glass: { blur: 0, tint: '#080d20', opacity: 0.35 } } } : {}),
-    ...(palette.only ? { overrideColorScheme: palette.only } : {}),
+    ...(mode ? { overrideColorScheme: mode } : {}),
     ...(STYLES[id] ? { style: STYLES[id] } : {}),
   }
 }
@@ -155,7 +177,7 @@ function find(arg: string): SkinId | 'off' | undefined {
 }
 
 function menu(current: string): string {
-  const lines = IDS.map(id => `${id === current ? '▶' : '  '} ${SKINS[id].name}   /skin ${SKINS[id].aliases[0]}`)
+  const lines = SHOWN.map(id => `${isOn(id, current) ? '▶' : '  '} ${SKINS[id].name}   /skin ${SKINS[id].aliases[0]}`)
 
   return ['스킨을 골라 주세요:', ...lines, `${current === 'off' ? '▶' : '  '} 기본 모습   /skin 끄기`, '', '만든 사람: @clauder.kr'].join('\n')
 }
@@ -211,8 +233,12 @@ const CARDS: Record<SkinId, { title: string; note: string }> = {
   hangang2: { title: '한강 산책로', note: '다리 불빛과 클로더' },
   'christmas-hf': { title: '산타 마을', note: '트리와 순록, 눈사람' },
   'christmas-lake': { title: '오로라 호수', note: '핀란드 오두막과 눈사람' },
-  talk: { title: '노란 말풍선', note: '라이트·다크 모두 지원' },
-  telegram: { title: '파란 말풍선', note: '라이트·다크 모두 지원' },
+  'talk-light': { title: '노란 말풍선 라이트', note: '밝은 하늘색 배경' },
+  'talk-dark': { title: '노란 말풍선 다크', note: '어두운 배경' },
+  'telegram-light': { title: '파란 말풍선 라이트', note: '하얀 배경' },
+  'telegram-dark': { title: '파란 말풍선 다크', note: '어두운 배경' },
+  talk: { title: '노란 말풍선', note: '앱 모드에 맞춤' },
+  telegram: { title: '파란 말풍선', note: '앱 모드에 맞춤' },
 }
 
 /** Saves the pick for every chat and puts it on here; answers what to tell the person. */
@@ -282,7 +308,7 @@ export const register: Register = on => {
     if (e.args.trim() === '') {
       // Where no window can show the picker, the list in words does.
       const opened = await $.ui
-        .open({ id: PICKER, title: '스킨 고르기', placement: 'full', focus: true, closeOnEscape: true })
+        .open({ id: PICKER, title: '클로드 스킨(by클로더)', placement: 'full', focus: true, closeOnEscape: true })
         .catch(() => undefined)
 
       if (opened?.isPlaced) {
@@ -310,15 +336,15 @@ export const register: Register = on => {
     const picture = width - 2
     const rows = Math.max(1, Math.round((picture * CELL * 9) / 16 / ROW))
     const total = perRow * width + (perRow - 1) * 2
-    const lines = Array.from({ length: Math.ceil(IDS.length / perRow) }, (_, i) => IDS.slice(i * perRow, (i + 1) * perRow))
+    const lines = Array.from({ length: Math.ceil(SHOWN.length / perRow) }, (_, i) => SHOWN.slice(i * perRow, (i + 1) * perRow))
 
     return (
       <Box flexDirection="column" alignItems="center" paddingY={1}>
         <Box flexDirection="column" width={total} gap={1}>
           <Box flexDirection="row" justifyContent="space-between" alignItems="center">
             <Box flexDirection="column">
-              <Text size="title" weight="semibold">스킨 고르기</Text>
-              <Text dimColor>그림을 누르면 모든 채팅에 바로 적용돼요. 만든 사람: @clauder.kr</Text>
+              <Text size="title" weight="semibold">클로드 스킨(by클로더)</Text>
+              <Text dimColor>원하는 사진을 누르면 스킨이 적용되고 우측 스킨끄기 버튼으로 스킨을 끌 수 있어요</Text>
             </Box>
             <Button key="off" onPress={() => pressed($, 'off')}>{current === 'off' ? '기본 모습 (사용 중)' : '스킨 끄기'}</Button>
           </Box>
@@ -326,18 +352,18 @@ export const register: Register = on => {
             <Box flexDirection="row" gap={2}>
               {line.map(id => (
                 <Box key={`card-${id}`} width={width}>
-                  <Button key={id} label={`${CARDS[id].title}${id === current ? ', 사용 중' : ''}`} plain onPress={() => pressed($, id)}>
+                  <Button key={id} label={`${CARDS[id].title}${isOn(id, current) ? ', 사용 중' : ''}`} plain onPress={() => pressed($, id)}>
                     <Box
                       flexDirection="column"
                       width={width}
                       borderStyle="round"
-                      borderColor={id === current ? 'claude' : 'promptBorder'}
+                      borderColor={isOn(id, current) ? 'claude' : 'promptBorder'}
                       hover={{ borderColor: 'claude' }}
                     >
                       <Image source={{ png: THUMBS[id] ?? '' }} columns={picture} rows={rows} alt={`${CARDS[id].title} 미리보기`} />
                       <Box flexDirection="row" justifyContent="space-between" paddingX={1}>
                         <Text weight="semibold">{CARDS[id].title}</Text>
-                        {id === current ? <Text color="claude" weight="semibold">사용 중</Text> : <Text dimColor>{CARDS[id].note}</Text>}
+                        {isOn(id, current) ? <Text color="claude" weight="semibold">사용 중</Text> : <Text dimColor>{CARDS[id].note}</Text>}
                       </Box>
                     </Box>
                   </Button>
@@ -383,11 +409,12 @@ export const register: Register = on => {
     return next(e)
   })
 
-  // The waiting line is no tool row, so the theme's style does not reach it: it gets the same box here.
+  // The waiting line alone is no tool row, so the theme's style does not reach it: it gets the same box here.
+  // While a tool runs, the app draws the line inside that tool's row, which has its box already.
   on('ui.render', { component: 'Spinner' }, async ($, e, next) => {
     const row = await next(e)
 
-    if (e.surface !== 'desktop' || !SNOWY.includes(await read($, worn))) {
+    if (e.surface !== 'desktop' || e.props.mode === 'tool-use' || !SNOWY.includes(await read($, worn))) {
       return row
     }
     const { Box } = $.ui.resolve(e)
