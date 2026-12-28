@@ -21,13 +21,13 @@ const SKINS = {
   hangang2: { name: '🌉 한강2 다리와 산책로 (도트)', aliases: ['한강2', 'hangang2'], palette: 'hanok' },
   'christmas-hf': { name: '🎄 크리스마스1 산타 마을 (도트)', aliases: ['크리스마스1', '크리스마스', 'christmas', 'christmas1'], palette: 'christmas' },
   'christmas-lake': { name: '⛄ 크리스마스2 오로라 호수 (도트)', aliases: ['크리스마스2', '오로라', 'christmas2'], palette: 'christmas' },
-  'talk-light': { name: '💬 노란 말풍선 라이트', aliases: ['노란말풍선라이트', '노란말풍선 라이트', '노란 말풍선 라이트', '카톡라이트', '카톡 라이트', 'talk-light'], palette: 'talk' },
-  'talk-dark': { name: '💬 노란 말풍선 다크', aliases: ['노란말풍선다크', '노란말풍선 다크', '노란 말풍선 다크', '카톡다크', '카톡 다크', 'talk-dark'], palette: 'talk' },
-  'telegram-light': { name: '🔵 파란 말풍선 라이트', aliases: ['파란말풍선라이트', '파란말풍선 라이트', '파란 말풍선 라이트', '텔레그램라이트', '텔레그램 라이트', 'telegram-light'], palette: 'telegram' },
-  'telegram-dark': { name: '🔵 파란 말풍선 다크', aliases: ['파란말풍선다크', '파란말풍선 다크', '파란 말풍선 다크', '텔레그램다크', '텔레그램 다크', 'telegram-dark'], palette: 'telegram' },
+  'talk-light': { name: '💬 카카오톡 화이트', aliases: ['카카오톡 화이트', '카카오톡화이트', '카카오톡 라이트', '카카오톡라이트', '카톡 화이트', '카톡화이트', '노란말풍선라이트', '노란말풍선 라이트', '노란 말풍선 라이트', '카톡라이트', '카톡 라이트', 'talk-light'], palette: 'talk' },
+  'talk-dark': { name: '💬 카카오톡 다크', aliases: ['카카오톡 다크', '카카오톡다크', '노란말풍선다크', '노란말풍선 다크', '노란 말풍선 다크', '카톡다크', '카톡 다크', 'talk-dark'], palette: 'talk' },
+  'telegram-light': { name: '🔵 텔레그램 화이트', aliases: ['텔레그램 화이트', '텔레그램화이트', '파란말풍선라이트', '파란말풍선 라이트', '파란 말풍선 라이트', '텔레그램라이트', '텔레그램 라이트', 'telegram-light'], palette: 'telegram' },
+  'telegram-dark': { name: '🔵 텔레그램 다크', aliases: ['텔레그램 다크', '텔레그램다크', '파란말풍선다크', '파란말풍선 다크', '파란 말풍선 다크', 'telegram-dark'], palette: 'telegram' },
   // Up to 0.9.17 each of these was one skin that follows the app's own mode. Whoever saved one, or types its name, still gets that.
-  talk: { name: '💬 노란 말풍선 (앱 모드에 맞춤)', aliases: ['노란말풍선', '노란 말풍선', '카톡', '카카오톡', 'kakao', 'talk'], palette: 'talk' },
-  telegram: { name: '🔵 파란 말풍선 (앱 모드에 맞춤)', aliases: ['파란말풍선', '파란 말풍선', '텔레그램', '텔레', 'telegram'], palette: 'telegram' },
+  talk: { name: '💬 카카오톡 (앱 모드에 맞춤)', aliases: ['노란말풍선', '노란 말풍선', '카톡', '카카오톡', 'kakao', 'talk'], palette: 'talk' },
+  telegram: { name: '🔵 텔레그램 (앱 모드에 맞춤)', aliases: ['파란말풍선', '파란 말풍선', '텔레그램', '텔레', 'telegram'], palette: 'telegram' },
 } as const satisfies Record<string, { name: string; aliases: readonly string[]; palette: keyof typeof PALETTES }>
 
 // Each click on the hanok or Han River backdrop shakes the snow off Clauder: the scene is drawn again with the shake rules,
@@ -233,12 +233,12 @@ const CARDS: Record<SkinId, { title: string; note: string }> = {
   hangang2: { title: '한강 산책로', note: '다리 불빛과 클로더' },
   'christmas-hf': { title: '산타 마을', note: '트리와 순록, 눈사람' },
   'christmas-lake': { title: '오로라 호수', note: '핀란드 오두막과 눈사람' },
-  'talk-light': { title: '노란 말풍선 라이트', note: '밝은 하늘색 배경' },
-  'talk-dark': { title: '노란 말풍선 다크', note: '어두운 배경' },
-  'telegram-light': { title: '파란 말풍선 라이트', note: '하얀 배경' },
-  'telegram-dark': { title: '파란 말풍선 다크', note: '어두운 배경' },
-  talk: { title: '노란 말풍선', note: '앱 모드에 맞춤' },
-  telegram: { title: '파란 말풍선', note: '앱 모드에 맞춤' },
+  'talk-light': { title: '카카오톡 화이트', note: '밝은 하늘색 배경' },
+  'talk-dark': { title: '카카오톡 다크', note: '어두운 배경' },
+  'telegram-light': { title: '텔레그램 화이트', note: '하얀 배경' },
+  'telegram-dark': { title: '텔레그램 다크', note: '어두운 배경' },
+  talk: { title: '카카오톡', note: '앱 모드에 맞춤' },
+  telegram: { title: '텔레그램', note: '앱 모드에 맞춤' },
 }
 
 /** Saves the pick for every chat and puts it on here; answers what to tell the person. */
